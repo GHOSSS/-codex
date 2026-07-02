@@ -1,0 +1,35 @@
+.tilted-card {
+  --tilt-glow-x: 50%;
+  --tilt-glow-y: 50%;
+  position: relative;
+  min-width: 0;
+}
+
+.tilted-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--tilt-glow-x) var(--tilt-glow-y),
+    rgba(255, 255, 255, .18),
+    rgba(225, 50, 43, .12) 18%,
+    transparent 42%
+  );
+  mix-blend-mode: screen;
+  transition: opacity .22s ease;
+  z-index: 3;
+}
+
+.tilted-card-plane {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  transform: none;
+}
+
+.tilted-card:hover:after {
+  opacity: 1;
+}

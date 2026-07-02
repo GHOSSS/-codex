@@ -1,0 +1,27 @@
+.fluid-glass-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+  filter: saturate(1.18) contrast(1.08);
+}
+
+.fluid-glass-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fluid-glass-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-glass-layer {
+    display: none;
+  }
+}
