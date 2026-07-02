@@ -3006,3 +3006,102 @@ nav a {
     min-height: 76px;
   }
 }
+
+/* resource loading optimization: cards stay visual-only until user opens a preview */
+.case-media-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.case-media-placeholder b {
+  position: relative;
+  z-index: 1;
+  color: rgba(247,245,240,.68);
+  font-family: "Lexend Deca", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.case-media-pdf .case-media-placeholder {
+  background:
+    radial-gradient(circle at 50% 36%, rgba(225,50,43,.2), transparent 34%),
+    linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.018));
+}
+
+.case-media-video .case-media-placeholder {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(225,50,43,.22), transparent 34%),
+    linear-gradient(145deg, rgba(12,20,28,.96), rgba(42,8,9,.5) 58%, rgba(255,255,255,.025));
+}
+
+.case-media-pdf .case-media-placeholder:before,
+.case-media-video .case-media-placeholder:before {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+}
+
+.case-media-video .case-media-placeholder:before {
+  width: 54px;
+  height: 54px;
+  inset: auto;
+  border-radius: 50%;
+}
+
+.case-media-video .case-media-placeholder:after {
+  width: 0;
+  height: 0;
+  border-radius: 0;
+  background: transparent;
+  border-left: 13px solid rgba(247,245,240,.72);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  box-shadow: none;
+  animation: none;
+  transform: translate(-35%, -50%);
+}
+
+.case-media-pdf .case-media-placeholder:after {
+  animation: none;
+}
+
+.case-detail-viewer iframe,
+.case-detail-viewer video,
+.video-modal video {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .video-modal {
+    padding: 12px;
+    place-items: center;
+  }
+
+  .video-modal-inner {
+    width: min(100%, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 24px);
+    margin: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .case-detail-modal {
+    padding: 12px;
+  }
+
+  .case-detail-panel {
+    width: min(100%, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    height: min(900px, calc(100svh - 24px));
+    margin: auto;
+  }
+
+  .case-detail-viewer {
+    min-height: 48svh;
+  }
+}

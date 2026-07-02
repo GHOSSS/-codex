@@ -41,10 +41,10 @@ const experiences = [
 ];
 
 const advantages = [
-  ['01', '品牌视觉系统', '能从 Logo、字体、色彩、版式、包装和网页视觉中建立统一识别，并保持长期延展。'],
-  ['02', '独立站与电商视觉', '擅长首页、详情页、About 页面、网页架构和商品卖点表达，让页面更清晰、更具转化效率。'],
-  ['03', '包装与落地物料', '具备包装系列、礼赠、感谢卡、合作物料、活动物料等从设计到落地的完整经验。'],
-  ['04', 'AI 与动态内容', '结合 Midjourney、Stable Diffusion、C4D 和视频剪辑能力，提升视觉探索与动态内容输出效率。'],
+  ['01', '先听懂，再设计', '好的视觉不是抢话，而是把真正重要的内容说清楚。'],
+  ['02', '会整理，也会取舍', '信息越多，越需要判断。哪些要被看见，哪些应该安静下来。'],
+  ['03', '让美感落到真实地方', '网页、包装、物料、视频都有自己的规则。我会让设计在这些规则里成立。'],
+  ['04', '工具更新，判断不变', 'AI、三维和动态是新的语言，但核心仍然是理解、选择和表达。'],
 ];
 
 const skills = [
@@ -348,7 +348,7 @@ function Header() {
     <header className="topbar">
       <div className="frame nav-frame">
         <a className="brand" href="#hero" aria-label="HUANG ZHIHONG">
-          <span>Visual / AI / Brand Designer</span>
+          <span>Visual / Brand / AI Designer</span>
           <strong>HUANG ZHIHONG <span className="brand-smile" aria-hidden="true">☺</span></strong>
         </a>
         <nav>
@@ -363,20 +363,13 @@ function Header() {
 }
 
 function DeferredVideo({ className, src }) {
-  const [isMounted, setIsMounted] = useState(false);
+  const [ref, isReady] = useLazyInView('320px');
 
-  useEffect(() => {
-    const schedule = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 180));
-    const cancel = window.cancelIdleCallback || window.clearTimeout;
-    const id = schedule(() => setIsMounted(true), { timeout: 900 });
-    return () => cancel(id);
-  }, []);
-
-  if (!isMounted) {
-    return <span className={`${className} video-skeleton`} aria-hidden="true" />;
+  if (!isReady) {
+    return <span ref={ref} className={`${className} video-skeleton`} aria-hidden="true" />;
   }
 
-  return <video className={className} src={asset(src)} autoPlay muted loop playsInline preload="none" />;
+  return <video ref={ref} className={className} src={asset(src)} autoPlay muted loop playsInline preload="none" />;
 }
 
 function getStageStyle(progress, start, end, y = 34, scale = 0.985) {
@@ -470,11 +463,11 @@ function Hero() {
               <span style={getStageStyle(progress, 0.34, 0.54, 48, 0.96)}>ZHIHONG</span>
             </h1>
             <p className="cn-name hero-step" style={getStageStyle(progress, 0.50, 0.66)}>黄志鸿 · 视觉设计师 / AI设计师 / 品牌设计师</p>
-            <p className="hero-lead hero-step" style={getStageStyle(progress, 0.60, 0.78)}>以品牌系统、独立站视觉、包装设计与 AI 动态内容为核心，构建更高级、更克制、更具商业转化力的视觉体验。</p>
+            <p className="hero-lead hero-step" style={getStageStyle(progress, 0.60, 0.78)}>我做设计，是为了让复杂的事被看见、被理解，也被记住。</p>
             <div className="hero-actions hero-step" style={getStageStyle(progress, 0.72, 0.88, 26)}>
-              <button onClick={() => scrollToId('works')}>查看主作品集</button>
-              <a href="#works">精选项目</a>
-              <a href="#contact">联系方式</a>
+              <button onClick={() => scrollToId('works')}>查看作品集</button>
+              <a href="#profile">关于我</a>
+              <a href="#contact">联系我</a>
             </div>
             <div className="hero-inline-contact hero-step" aria-label="联系方式" style={getStageStyle(progress, 0.80, 0.96, 20)}>
               <a href={'mailto:' + contact.email}>Mail: {contact.email}</a>
@@ -483,7 +476,7 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="hero-scroll-hint" style={getStageStyle(progress, 0.02, 0.16, 8, 1)}>Scroll to assemble identity</div>
+        <div className="hero-scroll-hint" style={getStageStyle(progress, 0.02, 0.16, 8, 1)}>Scroll to explore my work</div>
       </div>
     </section>
   );
@@ -505,12 +498,12 @@ function Profile({ onOpenVideo }) {
         </button>
         <div className="profile-content reveal-up delay-1">
           <p className="kicker cyan">Profile</p>
-          <h2>把视觉审美、AI 效率与品牌商业价值合成一个完整系统。</h2>
-          <p className="body-text">我是黄志鸿，视觉设计师 / AI设计师 / 品牌设计师。十余年设计经验覆盖品牌识别、包装系统、独立站页面、电商视觉、三维产品渲染与品牌宣传视频。我的工作重点不是单张画面，而是让品牌在不同触点里保持一致、清晰，并具备可落地的商业表达。</p>
+          <h2>清楚，本身就是一种温度。</h2>
+          <p className="body-text">我是黄志鸿，视觉设计师 / AI设计师 / 品牌设计师。十余年的设计工作里，我一直在做一件事：把品牌想说的话，变成别人愿意停下来看的画面。我做过品牌识别、包装设计、独立站页面、电商视觉、宣传物料、三维产品渲染和动态内容。工具越来越多，但我的工作方式一直很简单：先理解，再表达；先把事情讲清楚，再让它好看。我喜欢有来有回的项目。设计不是一个人把答案扔出去，而是和团队一起，把模糊的想法慢慢变清楚。</p>
         </div>
       </div>
       <div className="frame timeline-wrap reveal-up delay-2">
-        <div className="timeline-title"><span>Work Experience</span><h3>工作经历时间线</h3></div>
+        <div className="timeline-title"><span>Work Experience</span><h3>每一段经历，都让我更理解设计如何落到真实场景里。</h3></div>
         <div className="timeline-list drag-scroll">
           {experiences.map(([date, company, role, text], index) => <TimelineItem key={company} num={String(index + 1).padStart(2, '0')} date={date} title={company} role={role} text={text} />)}
         </div>
@@ -543,7 +536,7 @@ function BrandProjects({ onOpenMotion }) {
     {
       eyebrow: 'Brand System / Pet Food / Motion',
       title: 'PETCOOLGO 品牌视觉系统',
-      desc: '以品牌升级、包装系列、感谢卡和三维循环动画组成完整案例，展示从识别系统到电商动态资产的落地能力。',
+      desc: '从标识到包装，再到动态物料，我想让它在不同地方都像同一个品牌。统一不是重复，而是让每一次出现都有熟悉感。',
       tags: ['Logo 升级', '包装系列', '品牌物料', '三维循环动画'],
       media: [
         { type: 'pdf', src: 'PETCOOLGO logo升级.pdf', label: 'Logo Upgrade' },
@@ -556,7 +549,7 @@ function BrandProjects({ onOpenMotion }) {
     {
       eyebrow: 'Brand Identity / Independent Site',
       title: 'Taisoto 品牌与独立站系统',
-      desc: '整合 VI 系统、包装封套、首页、详情页、合作页与礼赠页，适合作为品牌系统与独立站设计能力的完整案例。',
+      desc: '这个项目把品牌气质、产品信息和浏览路径放进同一个页面节奏里。页面不只是摆放内容，也是在带着人往下读。',
       tags: ['VI 系统', '包装封套', '首页设计', '详情页'],
       media: [
         { type: 'pdf', src: 'Taisoto-VI系统.pdf', label: 'VI System' },
@@ -568,7 +561,7 @@ function BrandProjects({ onOpenMotion }) {
     {
       eyebrow: 'Web Design / Commercial Page',
       title: 'A2C 独立站页面设计',
-      desc: '以首页、About us 与合作页面呈现独立站视觉风格、页面信息层级和转化路径设计。',
+      desc: '页面有时候不是做得更满，而是让重要的东西先被看见。这个项目重点处理信息层级、视觉节奏和阅读顺序。',
       tags: ['首页', 'About Us', '合作页面', '页面结构'],
       media: [
         { type: 'pdf', src: 'A2C独立站-首页.pdf', label: 'Homepage' },
@@ -579,7 +572,7 @@ function BrandProjects({ onOpenMotion }) {
     {
       eyebrow: 'Logo / Brand Identity',
       title: 'XPLORE 品牌识别设计',
-      desc: '作为品牌识别能力补充案例，展示 Logo 设计、图形语言和品牌记忆点建立。',
+      desc: '一个标志要好看，也要经得起反复使用。这个项目关注的是图形记忆点、识别度，以及它在不同场景里的稳定性。',
       tags: ['Logo', '品牌符号', '识别系统'],
       media: [
         { type: 'pdf', src: 'XPLORE-LOGO设计.pdf', label: 'Logo Design' },
@@ -599,13 +592,14 @@ function BrandProjects({ onOpenMotion }) {
       <div className="frame section-head reveal-up">
         <div>
           <p className="kicker">Selected Works</p>
-          <h2>品牌项目案例</h2>
+          <h2>项目作品</h2>
         </div>
+        <p>这里不是全部作品，而是一些留下来的工作痕迹：品牌如何建立识别，页面如何组织信息，包装如何真正落地，动态如何让产品更有感受。</p>
       </div>
       <div className="frame works-strip reveal-up">
         <div className="work-category-head">
           <p>Brand Case / Read Only Preview</p>
-          <h3>按品牌项目整合展示</h3>
+          <h3>按项目类型整合展示</h3>
         </div>
         <div className="project-row brand-case-row drag-scroll" aria-label="品牌项目横向滑动列表">
           {brandCases.map((item, index) => (
@@ -633,7 +627,7 @@ function BrandProjects({ onOpenMotion }) {
           ))}
         </div>
       </div>
-      <p className="frame protection-note reveal-up">公开页面仅展示压缩预览与局部案例，不提供原始文件下载入口。</p>
+      <p className="frame protection-note reveal-up">页面仅展示部分压缩预览内容，用于呈现项目思路、视觉方向与技能能力，原始文件不提供下载。</p>
       {activeCase && <CaseDetailModal item={activeCase} onClose={() => setActiveCase(null)} />}
     </section>
   );
@@ -727,33 +721,29 @@ function CaseDetailModal({ item, onClose }) {
           </aside>
           <div className="case-detail-viewer">
             {activeMedia.type === 'video' ? (
-              <video src={asset(activeMedia.src)} controls autoPlay muted loop playsInline />
+              <video key={activeMedia.src} src={asset(activeMedia.src)} controls autoPlay muted playsInline preload="none" />
             ) : (
               <iframe
+                key={activeMedia.src}
+                loading="lazy"
                 src={`${asset(activeMedia.src)}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`}
                 title={activeMedia.label}
               />
             )}
           </div>
         </div>
-        <p className="case-detail-note">仅用于线上只读预览，不提供源文件下载入口。PDF 工具栏已隐藏，公开版本建议继续使用压缩预览文件。</p>
+        <p className="case-detail-note">页面仅展示部分压缩预览内容，用于呈现项目思路、视觉方向与技能能力，原始文件不提供下载。</p>
       </div>
     </div>
   );
 }
 
 function CaseMedia({ item, className = '' }) {
-  const [ref, isReady] = useLazyInView();
-
   return (
-    <div className={`case-media ${className}`} ref={ref}>
-      {isReady ? (
-        item.type === 'video'
-          ? <video src={asset(item.src)} autoPlay muted loop playsInline preload="none" />
-          : <iframe loading="lazy" src={asset(item.src) + '#toolbar=0&navpanes=0&scrollbar=0'} title={item.label} />
-      ) : (
-        <div className="case-media-placeholder" aria-hidden="true" />
-      )}
+    <div className={`case-media ${className} case-media-${item.type}`}>
+      <div className="case-media-placeholder" aria-hidden="true">
+        <b>{item.type === 'video' ? 'Motion Preview' : 'PDF Preview'}</b>
+      </div>
       <span>{item.label}</span>
     </div>
   );
@@ -809,7 +799,7 @@ function VideoModal({ src, onClose }) {
     <div className="video-modal" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="video-modal-inner" onClick={(event) => event.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>关闭</button>
-        <video src={asset(src)} controls autoPlay playsInline />
+        <video key={src} src={asset(src)} controls autoPlay muted playsInline preload="none" />
       </div>
     </div>
   );
