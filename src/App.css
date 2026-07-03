@@ -1962,7 +1962,8 @@ nav a {
 }
 
 .case-media iframe,
-.case-media video {
+.case-media video,
+.case-media-thumb {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1971,6 +1972,10 @@ nav a {
   object-fit: cover;
   filter: brightness(.74) contrast(1.12) saturate(.86);
   pointer-events: none;
+}
+
+.case-media-thumb {
+  display: block;
 }
 
 .case-media iframe {
@@ -3103,5 +3108,12 @@ nav a {
 
   .case-detail-viewer {
     min-height: 48svh;
+  }
+
+  .case-detail-viewer iframe {
+    width: 125%;
+    height: 125%;
+    transform: scale(.8);
+    transform-origin: top left;
   }
 }

@@ -539,11 +539,11 @@ function BrandProjects({ onOpenMotion }) {
       desc: '从标识到包装，再到动态物料，我想让它在不同地方都像同一个品牌。统一不是重复，而是让每一次出现都有熟悉感。',
       tags: ['Logo 升级', '包装系列', '品牌物料', '三维循环动画'],
       media: [
-        { type: 'pdf', src: 'PETCOOLGO logo升级.pdf', label: 'Logo Upgrade' },
-        { type: 'pdf', src: 'petcoolgo-32犬粮4磅.pdf', label: 'Package 32' },
-        { type: 'pdf', src: 'petcoolgo-36犬粮24磅.pdf', label: 'Package 36' },
-        { type: 'video', src: '三维视频/petcoolgo网页动态/0905676c50ee41e1bd2acf24d4cd163a.webm', label: 'Loop Motion' },
-        { type: 'video', src: '三维视频/petcoolgo网页动态/204174f1aa424a6b86ba0025e6f5d784.webm', label: 'Web Motion' },
+        { type: 'pdf', src: 'PETCOOLGO logo升级.pdf', thumb: 'case-thumbs/petcoolgo-logo-upgrade.webp', label: 'Logo Upgrade' },
+        { type: 'pdf', src: 'petcoolgo-32犬粮4磅.pdf', thumb: 'case-thumbs/petcoolgo-package-32.webp', label: 'Package 32' },
+        { type: 'pdf', src: 'petcoolgo-36犬粮24磅.pdf', thumb: 'case-thumbs/petcoolgo-package-36.webp', label: 'Package 36' },
+        { type: 'video', src: '三维视频/petcoolgo网页动态/0905676c50ee41e1bd2acf24d4cd163a.webm', thumb: 'case-thumbs/petcoolgo-loop-motion.webp', label: 'Loop Motion' },
+        { type: 'video', src: '三维视频/petcoolgo网页动态/204174f1aa424a6b86ba0025e6f5d784.webm', thumb: 'case-thumbs/petcoolgo-web-motion.webp', label: 'Web Motion' },
       ],
     },
     {
@@ -552,10 +552,10 @@ function BrandProjects({ onOpenMotion }) {
       desc: '这个项目把品牌气质、产品信息和浏览路径放进同一个页面节奏里。页面不只是摆放内容，也是在带着人往下读。',
       tags: ['VI 系统', '包装封套', '首页设计', '详情页'],
       media: [
-        { type: 'pdf', src: 'Taisoto-VI系统.pdf', label: 'VI System' },
-        { type: 'pdf', src: 'Taisoto独立站-首页.pdf', label: 'Homepage' },
-        { type: 'pdf', src: 'Taisoto独立站-详情产品页.pdf', label: 'Product Page' },
-        { type: 'pdf', src: 'Taisoto包装封套设计.pdf', label: 'Package Sleeve' },
+        { type: 'pdf', src: 'Taisoto-VI系统.pdf', thumb: 'case-thumbs/taisoto-vi-system.webp', label: 'VI System' },
+        { type: 'pdf', src: 'Taisoto独立站-首页.pdf', thumb: 'case-thumbs/taisoto-homepage.webp', label: 'Homepage' },
+        { type: 'pdf', src: 'Taisoto独立站-详情产品页.pdf', thumb: 'case-thumbs/taisoto-product-page.webp', label: 'Product Page' },
+        { type: 'pdf', src: 'Taisoto包装封套设计.pdf', thumb: 'case-thumbs/taisoto-package-sleeve.webp', label: 'Package Sleeve' },
       ],
     },
     {
@@ -564,9 +564,9 @@ function BrandProjects({ onOpenMotion }) {
       desc: '页面有时候不是做得更满，而是让重要的东西先被看见。这个项目重点处理信息层级、视觉节奏和阅读顺序。',
       tags: ['首页', 'About Us', '合作页面', '页面结构'],
       media: [
-        { type: 'pdf', src: 'A2C独立站-首页.pdf', label: 'Homepage' },
-        { type: 'pdf', src: 'A2C独立站-About us-9.pdf', label: 'About Us' },
-        { type: 'pdf', src: 'A2C独立站-合作页面.pdf', label: 'Cooperation' },
+        { type: 'pdf', src: 'A2C独立站-首页.pdf', thumb: 'case-thumbs/a2c-homepage.webp', label: 'Homepage' },
+        { type: 'pdf', src: 'A2C独立站-About us-9.pdf', thumb: 'case-thumbs/a2c-about-us.webp', label: 'About Us' },
+        { type: 'pdf', src: 'A2C独立站-合作页面.pdf', thumb: 'case-thumbs/a2c-cooperation.webp', label: 'Cooperation' },
       ],
     },
     {
@@ -575,8 +575,7 @@ function BrandProjects({ onOpenMotion }) {
       desc: '一个标志要好看，也要经得起反复使用。这个项目关注的是图形记忆点、识别度，以及它在不同场景里的稳定性。',
       tags: ['Logo', '品牌符号', '识别系统'],
       media: [
-        { type: 'pdf', src: 'XPLORE-LOGO设计.pdf', label: 'Logo Design' },
-        { type: 'pdf', src: '包装封套设计-4.pdf', label: 'Visual Extension' },
+        { type: 'pdf', src: 'XPLORE-LOGO设计.pdf', thumb: 'case-thumbs/xplore-logo-design.webp', label: 'Logo Design' },
       ],
     },
   ];
@@ -726,7 +725,7 @@ function CaseDetailModal({ item, onClose }) {
               <iframe
                 key={activeMedia.src}
                 loading="lazy"
-                src={`${asset(activeMedia.src)}#toolbar=0&navpanes=0&scrollbar=1&view=FitH`}
+                src={`${asset(activeMedia.src)}#toolbar=0&navpanes=0&scrollbar=1&view=Fit`}
                 title={activeMedia.label}
               />
             )}
@@ -739,11 +738,19 @@ function CaseDetailModal({ item, onClose }) {
 }
 
 function CaseMedia({ item, className = '' }) {
+  const shouldAutoPreview = item.type === 'video' && className.includes('motion-preview-card');
+
   return (
     <div className={`case-media ${className} case-media-${item.type}`}>
-      <div className="case-media-placeholder" aria-hidden="true">
-        <b>{item.type === 'video' ? 'Motion Preview' : 'PDF Preview'}</b>
-      </div>
+      {shouldAutoPreview ? (
+        <LazyInlineVideo src={item.src} />
+      ) : item.thumb ? (
+        <img className="case-media-thumb" src={asset(item.thumb)} alt={`${item.label} 缩略图`} loading="lazy" decoding="async" />
+      ) : (
+        <div className="case-media-placeholder" aria-hidden="true">
+          <b>{item.type === 'video' ? 'Motion Preview' : 'PDF Preview'}</b>
+        </div>
+      )}
       <span>{item.label}</span>
     </div>
   );
@@ -777,8 +784,8 @@ function Contact() {
     <section className="contact screen" id="contact">
       <div className="frame contact-inner reveal-up">
         <p className="kicker">Contact</p>
-        <h2>让品牌视觉变得更清晰、更高级、更有效。</h2>
-        <p>欢迎联系我沟通品牌视觉、独立站页面、包装系统、AI 设计与动态内容项目。</p>
+        <h2>愿意认真聊设计的人，通常也愿意认真做事。</h2>
+        <p>我期待加入一个能讨论问题、尊重审美，也重视落地的团队。简历和作品只是开始，真正的了解，应该发生在一次具体的对话里。</p>
         <BorderGlow className="contact-plain glow-tab" borderRadius={28} glowRadius={34}>
           <p><b>Mail</b><a href={'mailto:' + contact.email}>{contact.email}</a></p>
           <p><b>Tel</b><a href={'tel:' + contact.phone}>{contact.phone}</a></p>
@@ -789,7 +796,7 @@ function Contact() {
           <button onClick={() => scrollToId('works')}>查看完整作品集</button>
         </div>
       </div>
-      <footer className="frame footer-line"><span>HUANG ZHIHONG</span><span>VISUAL / AI / BRAND DESIGNER</span></footer>
+      <footer className="frame footer-line"><span>© 2026 Huang Zhihong Portfolio.</span><span>Visual / Brand / AI Design.</span></footer>
     </section>
   );
 }
